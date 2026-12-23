@@ -1,0 +1,1316 @@
+\documentclass[10pt]{article}
+\usepackage{kennyworkman}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{chngcntr}
+
+\counterwithin{exercise}{section}
+\counterwithin{theorem}{section}
+
+\title{Silbey: Physical Chemistry}
+\author{Kenny Workman}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\part{Thermodynamics}
+
+\section{Zeroth Law of Thermodynamics and Equations of State}
+
+\subsection{Real gase and the virial equations}
+
+Real gases do not obey clean relationships predicted by the ideal gas law.
+These deviations are often summarized in the \textbf{compressability factor} $Z
+= \frac{P\bar{V}}{RT}$.
+
+Note this ratio can be greater or less than one, depending on if intermolecular
+forces repel or repulse.
+
+\[ Z = 1 + \frac{B}{\bar{V}} + \frac{C}{\bar{V}} \dots \]
+\[ Z = 1 + B'P + C'P^2 \dots \]
+
+\begin{note}
+Note the coefficients are given canonical orderings - one will often refer to
+"the second virial coefficient" - but they are indexed starting with the first
+equation term $1$. 
+\end{note}
+
+\subsection{P-V-T surface and critical phenomena}
+
+Think most informative to consider $P-V$ and $P-T$ projections together.
+
+The triple point $t$ and critical point $c$ border the gas-liquid co-existence
+region of the $P-T$ projection. There are physical interpretations:
+
+\begin{itemize}
+    \item{$c$ is the upper bound of the gas-liquid phase mixture. $T_c$ and $P_c$ are greatest temperature / pressure at which liquid boils or gas condenses.}
+    \item{$t$ is the lower bound of the gas-liquid phase mixture, bordering solids. Thus in contrast to upper bound, marks a region where all three phases exist together}
+\end{itemize}
+
+When we move to the $P-V$ projection, we find another perspective of $c$. Here
+isotherms, curves in $P-V$, pass through gas-liquid coexistence regions. The
+line of the isotherm passing through this region is the \textbf{tie line}.
+
+The molar proportion of molecules in each phase actually determines the systems
+plotted point on this line:
+
+\[ \bar{V} = (1-x)\bar{V}_l + x\bar{V}_g \]
+
+As temperature increases, inducing brand new isotherms higher on the $P$ axis,
+its tie line decreases in length. Eventually the tie line shrinks to a point, 
+the critical point $c$, at $T_c$.
+
+\subsection{Critical phenomena}
+
+When we project the three-dimensional surface onto the $P$--$\bar V$ plane
+and plot isotherms, we can identify a region in which liquid and vapor
+coexist in equilibrium.
+
+At a given temperature below $T_c$, a horizontal line connects the left
+endpoint (liquid) and the right endpoint (vapor) of the two-phase region.
+This is called a tie line. Its endpoints give the molar volumes of the liquid
+and vapor. Each point along the line gives the overall molar volume of the
+system and determines what fraction of the moles is in each phase.
+
+I've found the easiest way to picture this is a closed container with a
+piston, holding liquid water and some water vapor. As the piston moves
+slowly outward at constant temperature, the volume increases and some of
+the water evaporates. The system moves rightward along the tie line at
+constant pressure until the last of the liquid evaporates.
+
+As temperature increases, the tie line gets shorter. At the critical point
+$(T_c, P_c, \bar V_c)$, its endpoints meet. Liquid and vapor have the same
+molar volume and become indistinguishable.
+
+\includegraphics[width=0.60\linewidth]{figs/critical-point-isotherms.png}
+
+\subsection{Van der Waals}
+
+The ideal gas law makes assumptions about the size and interaction of gas
+particles.
+
+\begin{definition}
+    The van der Waals equation for a gas is given by:
+    $(P + \frac{a}{\bar{V}^2})(\bar{V} - b) = RT$
+    Where $a$ and $b$ are constants that change for each gas.
+\end{definition}
+
+Ideal-gas isotherms monotonically decrease pressure in molar volume. VDW
+introduces an inflection point at the critical point $(P_c, \bar{V_c})$ at the
+critical isotherm $T = T_c$. For subcritical $T < T_c$, there is a loop with a
+local minima and maxima.
+
+\includegraphics[width=0.60\linewidth]{figs/van-der-waals-isotherms.png}
+
+This loop lacks clear physical interpretation. Its positive sloping regions are
+mechanically unstable and artifacts of the equation (pressure cannot increase
+if volume increases). The negative regions are considered "metastable".
+
+So unlike the original ideal gas relationship, VDW actually shows us why phase
+separation must exist in certain regions with the existence of these positively
+sloping regions.
+
+\begin{note}
+    If we know the Van der Waals constants, we can compute the virial
+    coefficients:
+
+    \[Z = \frac{1}{1-\frac{b}{\bar{V}}} - \frac{a}{RT\bar{V}} = 1 + (b -
+    \frac{a}{RT})\frac{1}{\bar{V}} + \frac{b^2}{\bar{V}^2} \dots \]
+
+\end{note}
+
+\begin{note}
+    We can also use the Van der Waals constants to obtain critical points (or
+    vice versa).
+
+    We know the critical isotherm has a derivative of 0 and a point of
+    inflection at the critical point $(P_c, \bar{V}_c)$. Along with the
+    original equation of state, this provides a system of three equations we
+    can use to solve for 3 unknowns:
+
+    \[ P = \frac{RT}{\bar{V}-b} - \frac{a}{\bar{V}^2}\]
+    \[
+    \left.\frac{\partial P}{\partial \bar V}
+    \right|_{T=T_c,\,\bar V=\bar V_c} = 0
+    \]
+    \[
+    \left.\frac{\partial^2 P}{\partial \bar V^2}
+    \right|_{T=T_c,\,\bar V=\bar V_c} = 0
+    \]
+
+\end{note}
+
+\begin{exercise}
+    What is the molar volume of n-hexane at 660K, 91 bar according to the ideal
+    gas law and Van der Waals. n-hexane has $T_c = 507.7K$ and $P_c = 30.3 bar$
+\end{exercise}
+
+\begin{proof}
+    In the ideal gas law, $\bar{V} = \frac{0.08314 * 660K}{91 \text{bar}} =
+    0.603 L\text{mol}^{-1}$
+
+    For Van der Waals, first compute $a$ and $b$ for n-hexane using the
+    supplied critical values:
+
+    \[ a = \frac{27R^2T_c^2}{64P_c} = 24.8\]
+    \[ b = \frac{RT_c}{8P_c} = 0.17\]
+
+    VDW is linear in $P$, but cubic in $\bar{V}$. There are up to three
+    roots to consider:
+
+    \[ P\bar{V}^3 - (Pb + RT)\bar{V}^2 + a\bar{V} - ab = 0\]
+
+    Plugging in $a = 24.8$, $b = 0.17$, $P = 91\text{bar}$ and $T = 661K$, we
+    solve for the roots numerically using `np.roots`. We find there is one real
+    root $\bar{V} = 0.39 L^{-1}\text{mol}^{-1}$.
+\end{proof}
+
+Important to understand VDW and ideal gas equations can produce quite different
+values as in the above problem.
+
+\begin{exercise}
+    Use the VDW constants to calculate the second and third virial coefficients
+    for O2.
+\end{exercise}
+
+\begin{proof}
+    Expanding $Z$ for a van der Waals gas in powers of $1/\bar{V}$ gives
+    \[
+        Z = 1 + \left(b - \frac{a}{RT}\right)\frac{1}{\bar{V}}
+          + \left(\frac{b}{\bar{V}}\right)^2 + \cdots.
+    \]
+    Plugging in the values for $\mathrm{O}_2$ from Table 1.3 gives
+    \[
+        B(T) = b - \frac{a}{RT}
+        \approx \left(0.03183 - \frac{16.57\,\mathrm{K}}{T}\right)
+        \frac{\mathrm{L}}{\mathrm{mol}},
+        \qquad
+        C = b^2 \approx 0.001013\,\frac{\mathrm{L}^2}{\mathrm{mol}^2}.
+    \]
+\end{proof}
+
+What should we take away from this calculation? The second virial
+coefficient $B(T)$ reflects two competing effects. At fixed temperature
+and molar volume, $b$ represents the volume excluded by the molecules
+and raises the predicted pressure. The attraction between molecules,
+represented by $a$, lowers it.
+
+\subsection{Barometric Formula}
+
+Gravity has an affect on pressure.
+
+\[ dP = - \rho gdh\]
+
+Where $\rho$ is density, $g$ is acceleration due to gravity. For an ideal gas
+$\rho = \frac{M}{V} = \frac{PM}{RT}$. Then
+
+\[ dP = \frac{PMgdh}{RT}\]
+
+Separate variables:
+
+\[ \frac{dP}{P} = \frac{Mgdh}{RT}\]
+
+Now integrate (remember $0$ to $h$ corresponds to $P_0$ to $P$).
+
+\[ \int_{P_0}^P \frac{dP}{P} = \int_{0}^h \frac{Mgdh}{RT} dh\]
+\[ \ln(\frac{P}{P_0}) = \frac{Mgdh}{RT} \]
+\[ P = P_0 * \exp{\frac{Mgdh}{RT}} \]
+
+This gives us a relationship between pressure and height.
+
+\begin{exercise}
+    Let air at 1~atm be 80\% N2 and 20\% O2. Assume $T=0$~K independent of
+    altitude calculate the pressure and composition at the top of Mt. Everest.
+\end{exercise}
+
+\begin{proof}
+    Everest is 8848~meters.
+
+\[
+P_{\mathrm{O_2}} = 0.2\,\mathrm{atm}\,
+\exp\!\left[
+  -\frac{
+    (9.8\,\mathrm{m\,s^{-2}})
+    (0.032\,\mathrm{kg\,mol^{-1}})
+    (8848\,\mathrm{m})
+  }{
+    (8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}})
+    (273.15\,\mathrm{K})
+  }
+\right] = 0.06\,\mathrm{bar}
+\]
+
+\[
+P_{\mathrm{N_2}} = 0.8\,\mathrm{atm}\,
+\exp\!\left[
+  -\frac{
+    (9.8\,\mathrm{m\,s^{-2}})
+    (0.028\,\mathrm{kg\,mol^{-1}})
+    (8848\,\mathrm{m})
+  }{
+    (8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}})
+    (273.15\,\mathrm{K})
+  }
+\right] = 0.28\,\mathrm{bar}
+\]
+
+\[ P = 0.34\,\mathrm{bar}\]
+
+$y_{\mathrm{O_2}} = \frac{0.06}{0.34} = 0.126$
+$y_{\mathrm{N_2}} = 0.823$
+
+\end{proof}
+
+A practical interpretation of the above is heavier substances decrease in
+pressure more rapidly (think of a chunk of air above a piston as in the
+barometer). This helps explain why there is less oxygen at high altitudes.
+
+\begin{exercise}[1.13]
+    Using the van der Waals equation, calculate the pressure exerted by
+    $1$~mol of $\mathrm{CO_2}$ at $0\,^\circ\mathrm{C}$ in a volume of
+    (a) $1.00$~L and (b) $0.05$~L. (c) Repeat the calculation at
+    $100\,^\circ\mathrm{C}$ and $0.05$~L.
+\end{exercise}
+
+\begin{proof}[Solution]
+    Solving the van der Waals equation for pressure gives
+    \[
+        P = \frac{RT}{\bar{V}-b} - \frac{a}{\bar{V}^2},
+        \qquad \bar{V} = \frac{V}{n}.
+    \]
+    From Table 1.3, $a = 3.640\,\mathrm{L^2\,bar\,mol^{-2}}$ and
+    $b = 0.04267\,\mathrm{L\,mol^{-1}}$ for $\mathrm{CO_2}$.
+    Using $R = 0.083145\,\mathrm{L\,bar\,mol^{-1}\,K^{-1}}$, we get
+    \begin{align*}
+        \text{(a)} \quad P
+        &= \frac{(0.083145)(273.15)}{1.00-0.04267}
+           - \frac{3.640}{(1.00)^2}
+         \approx 20.1\,\mathrm{bar}, \\
+        \text{(b)} \quad P
+        &= \frac{(0.083145)(273.15)}{0.05-0.04267}
+           - \frac{3.640}{(0.05)^2}
+         \approx 1.64 \times 10^3\,\mathrm{bar}, \\
+        \text{(c)} \quad P
+        &= \frac{(0.083145)(373.15)}{0.05-0.04267}
+           - \frac{3.640}{(0.05)^2}
+         \approx 2.78 \times 10^3\,\mathrm{bar}.
+    \end{align*}
+\end{proof}
+
+The above is a case where the $b$ in VDW pushes upwards on the pressure from ideal
+predictions when the volume approaches the space taken up by the molecules.
+
+\begin{exercise}[1.14]
+    A mole of $n$-hexane is confined in a volume of $0.500$~L at $600$~K.
+    Calculate the pressure according to (a) the ideal gas law and
+    (b) the van der Waals equation.
+\end{exercise}
+
+\begin{proof}[Solution]
+    For (a), the ideal gas law gives
+    \[
+        P = \frac{nRT}{V}
+          = \frac{(1)(0.083145)(600)}{0.500}
+          \approx 99.8\,\mathrm{bar}.
+    \]
+
+    For (b), Problem 1.6 gives $T_c = 507.7$~K and $P_c = 30.3$~bar
+    for $n$-hexane. From these we obtain
+    \begin{align*}
+        a &= \frac{27R^2T_c^2}{64P_c}
+           = \frac{27(0.083145)^2(507.7)^2}{64(30.3)}
+           \approx 24.81\,\mathrm{L^2\,bar\,mol^{-2}}, \\
+        b &= \frac{RT_c}{8P_c}
+           = \frac{(0.083145)(507.7)}{8(30.3)}
+           \approx 0.17414\,\mathrm{L\,mol^{-1}}.
+    \end{align*}
+    Since $\bar{V} = 0.500\,\mathrm{L\,mol^{-1}}$, the pressure is
+    \[
+        P = \frac{(0.083145)(600)}{0.500-0.17414}
+            - \frac{24.81}{(0.500)^2}
+          \approx 53.9\,\mathrm{bar}.
+    \]
+\end{proof}
+
+In contrast to $1.13$, the above highlights when pressure is actually lower
+than ideal predictions because of the modeled attraction of molecules ($a$)
+overcomes the space they take up.
+
+\begin{note}
+    Think about the relationship between $\bar{V}$, $a$, $b$ in the expression
+    $P = \frac{RT}{\bar{V} - b} - \frac{a}{\bar{V}^2}$ when considering how
+    pressure moves between different states of systems.
+\end{note}
+
+
+\begin{exercise}[1.15]
+    A mole of ethane is contained in a $200$~mL cylinder at $373$~K.
+    What is the pressure according to (a) the ideal gas law and
+    (b) the van der Waals equation?
+\end{exercise}
+
+\begin{proof}[Solution]
+    For (a), the ideal gas law gives
+    \[
+        P = \frac{nRT}{V}
+          = \frac{(1)(0.083145)(373)}{0.200}
+          \approx 155.1\,\mathrm{bar}.
+    \]
+
+    For (b), from Table 1.3, $a = 5.562\,\mathrm{L^2\,bar\,mol^{-2}}$
+    and $b = 0.0638\,\mathrm{L\,mol^{-1}}$ for ethane.
+    \begin{align*}
+        P &= \frac{RT}{\bar{V}-b} - \frac{a}{\bar{V}^2} \\
+          &= \frac{(0.083145)(373)}{0.200-0.0638}
+             - \frac{5.562}{(0.200)^2} \\
+          &\approx 227.70 - 139.05 \\
+          &\approx 88.7\,\mathrm{bar}.
+    \end{align*}
+\end{proof}
+
+\begin{note}
+    An interesting way to interpret the van der Waals equation is to
+    consider the corrections necessary to recover the ideal gas
+    relationship.
+    \[
+        \underbrace{\left(P+\frac{a}{\bar{V}^2}\right)}
+            _{\text{Corrected pressure}}
+        \underbrace{(\bar{V}-b)}
+            _{\text{Available volume}}
+        = RT
+    \]
+
+    Molecular attraction decreases the observed pressure, so we add
+    back the pressure lost to attraction. Molecules take up space,
+    so we subtract the volume they exclude from molecular motion.
+
+    Notice that while the corrections increase pressure and decrease
+    volume in the expression above, the physical effects of attraction
+    and excluded volume are to decrease and increase pressure,
+    respectively, at fixed temperature and molar volume.
+\end{note}
+
+\section{First Law of Thermodynamics}
+
+\subsection{Work and Heat}
+
+Recall from mechanics that force is a vector and work is a scalar.
+
+For a constant force acting through displacement $\mathbf{L}$,
+
+\[
+    \mathbf{F} = m\mathbf{a}
+    \qquad
+    w = \mathbf{F}\cdot\mathbf{L} = FL\cos\theta
+\]
+
+The units of force and work are related by
+
+\[
+    1,\,\mathrm{N} = 1,\,\mathrm{kg\,m\,s^{-2}},
+    \qquad
+    1,\,\mathrm{J} = 1,\mathrm{N\,m} = 1,\,\mathrm{kg\,m^2\,s^{-2}},
+\]
+
+\begin{note}[Pressure-volume work]
+    Find it easiest to think of a container of gas with a piston
+
+    Work done on the system/gas is negative. Work done on the surroundings (or
+    altneratively by the gas) is positive.
+\end{note}
+
+\[ 
+    \delta w = -F_{\mathrm{ext}}\,dL
+             = -P_{\mathrm{ext}}A\,dL
+             = -P_{\mathrm{ext}}\,dV
+\]
+
+Summing over the work done at each step gives
+\[
+    w = - \int_{V_1}^{V_2} P_{\mathrm{ext}}\,dV
+\]
+
+\begin{note}[Work by gravity]
+    \[w = -P_{\mathrm{ext}}\Delta V
+        = -\frac{mgh}{A}(Ah) = -mgh
+\]
+\end{note}
+
+\begin{center}
+    \includegraphics[width=0.40\linewidth]{figs/Silbey-2-1.jpg}
+\end{center}
+
+\begin{exercise}[2.1]
+    How high can a person of mass $70$~kg climb on one ounce of
+    chocolate if its heat of combustion ($628$~kJ) can be converted
+    completely into work of vertical displacement?
+\end{exercise}
+
+\begin{proof}[Solution]
+    All of the available energy goes into raising the person's
+    gravitational potential energy. Setting $mgh=628$~kJ gives
+    \[
+        h = \frac{628\,000\,\mathrm{J}}
+                 {(70\,\mathrm{kg})(9.8\,\mathrm{m\,s^{-2}})}
+          \approx 915\,\mathrm{m}. \qedhere
+    \]
+\end{proof}
+
+Work is path dependent. Our PV integrand is an inexact differential, which
+means we cannot produce an exact reverse derivative. 
+
+We can see this most clearly with the following example:
+
+\begin{center}
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzpicture}[x=1.6cm,y=1.2cm,>=Stealth,font=\small]
+    \draw[->] (0,0) -- (2.52,0) node[right] {$V$};
+    \draw[->] (0,0) -- (0,2.57) node[above] {$P$};
+    \foreach \i/\p/\v in {1/P_0/V_0,2/2P_0/2V_0} {
+        \draw[gray,densely dotted] (0,\i) -- (1,\i);
+        \draw[gray,densely dotted] (\i,0) -- (\i,1);
+        \node[left] at (0,\i) {$\p$};
+        \node[below] at (\i,0) {$\v$};
+    }
+    \draw[thick,blue!60!black] (1,2) -- (2,2) -- (2,1);
+    \draw[thick,blue!60!black,->] (1,2) -- (1.62,2);
+    \draw[thick,blue!60!black,->] (2,2) -- (2,1.38);
+    \draw[thick] (1,2) -- (1,1) -- (2,1);
+    \draw[thick,->] (1,2) -- (1,1.38);
+    \draw[thick,->] (1,1) -- (1.62,1);
+    \fill (1,2) circle (1.6pt) (2,1) circle (1.6pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}
+    \textbf{Upper path.} Expand at $2P_0$, then cool at fixed volume.
+    \[
+        w_1 = -2P_0(2V_0-V_0) = -2P_0V_0.
+    \]
+    \textbf{Lower path.} Cool at fixed volume, then expand at $P_0$.
+    \[
+        w_2 = -P_0(2V_0-V_0) = -P_0V_0.
+    \]
+\end{minipage}
+\end{center}
+
+The step size and time involved in each step of a expansion or compression is
+also important. In general, we should not assume the gas has homogenous
+pressure equal to $P_{ext}$. Only when expansion/compression occurs slowly enough
+to allow gas to adjust to equillibrium conditions after each step can we assume
+equillibrium conditions, using the ideal gas law for pressure. In these cases,
+we say the system is \textbf{quasistatic} (each step is 'essentially static').
+
+We will develop this in more detail later with reversible/irreversible
+processes.
+
+We should also consider \textbf{adiabatic} processes where no heat can enter or
+leave the system. Joule showed that doing different types of work in such
+systems had the same affect on temperature, whether that was turning a paddle
+wheel or running a current through water. 
+
+It was this observation that motivated the concept of internal energy $U$ that
+captured the same increase in temperature across different types of work. Note
+the path independence of work in adiabatic systems/Joule's experiments is a
+consequence of the lack of temperature movement only.
+
+If we then consider systems where we allow heat to cross boundaries, we
+introduce alternative ways to increase the internal energy. It is this way we
+see the equivalence between mechanical work and heat energy. Increasing the
+water temperature by placing a hot object in it affects the same type of thing
+as vigorously stirring it around with a paddle.
+
+\subsection{The First Law and Internal Energy}
+
+Return to Joule's calorimeter. The idea of heat and work having the same affect
+on internal energy is formalized in the first law of thermodynamics:
+
+\[
+    \Delta U = U_2 - U_1 = q + w
+    \qquad
+    dU = \delta q + \delta w
+\]
+
+To illustrate, here are three ways of increasing internal energy of water by $100$~J:
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{@{}lccc@{}}
+        & Heat $q$ & Work $w$ & $\Delta U$ \\ \hline
+        Stir the insulated water & $0$ & $+100\,\mathrm{J}$ & $+100\,\mathrm{J}$ \\
+        Warm it without doing work & $+100\,\mathrm{J}$ & $0$ & $+100\,\mathrm{J}$ \\
+        Do some of each & $+60\,\mathrm{J}$ & $+40\,\mathrm{J}$ & $+100\,\mathrm{J}$
+    \end{tabular}
+\end{center}
+
+Internal energy is a state function, like pressure and volume. For a simple
+pure substance in one phase, we can write:
+
+\[ U = U(T, P, n) \]
+
+Recall specifying the state of a homogeneous mixture of $N$ nonreacting
+substances requires $N+2$ independent variables.
+
+\[ U = U(T, P, n_1, \ldots, n_N) \]
+
+We can drop one and use only $N+1$ variables if we only want intensive state:
+$P$, $T$ and $N-1$ mole fractions. The additional variable provides the size of
+the system and completes the extensive information.
+
+\[ \sum_{i=1}^N x_i = 1\]
+
+Internal energy is extensive so doubling the amount of each substance at fixed
+pressure, temperature doubles the internal energy 
+
+\[U(P, T, 2n_1, 2n_2) = 2U(P, T, n_1, n_2)\]
+
+\begin{exercise}[2.2]
+    One mole of sodium metal reacts with water at $25\,^{\circ}\mathrm{C}$
+    How much work does the reaction do on the atmosphere?
+\end{exercise}
+
+\begin{proof}[Solution]
+    We first find what is pushing on the atmosphere by balancing the sodium
+    reaction:
+    \[2\,\mathrm{Na} + 2\,\mathrm{H_20} \longrightarrow 2\,\mathrm{NaOH} + \mathrm{H_2}\]
+    So 0.5 mole of hydrogen gas is created for the 1 mole of sodium metal.
+    Neglecting solids and liquids, the volume created is just the volume of
+    this hydrogen gas. We can treat it as an ideal gas:
+    \[
+        \Delta V \simeq V_{\mathrm{H_2},f}-0
+                 = \frac{n_{\mathrm{H_2}}RT}{P_{\mathrm{ext}}}.
+    \]
+    Then work on the atmosphere is just:
+    \[
+        \begin{aligned}
+            w_{\mathrm{atm}} &= -w \\
+                &\simeq (0.5\,\mathrm{mol})
+                   (8.3145\,\mathrm{J\,mol^{-1}\,K^{-1}})(298.15\,\mathrm{K})
+                   \approx 1.24\,\mathrm{kJ}.
+        \end{aligned}
+    \]
+\end{proof}
+
+\begin{exercise}[2.3]
+    A $75$~kg person climbs the $555$~ft Washington Monument.
+    How much work does the climb require? How much energy must the
+    oxidation of food supply if $25\%$ goes into mechanical work?
+\end{exercise}
+
+\begin{proof}[Solution]
+    The height is $555(0.3048)\,\mathrm{m}=169.164\,\mathrm{m}$.
+    The work required to raise the person is
+    \[
+        mgh=(75\,\mathrm{kg})(9.8\,\mathrm{m\,s^{-2}})(169.164\,\mathrm{m})
+            \approx 124.3\,\mathrm{kJ}.
+    \]
+    In the chocolate problem (2.1) all $628$~kJ went into $mgh$, enough
+    to raise $70$~kg about $915$~m. Here only a quarter of what is
+    supplied goes into the climb. Thus
+    \[
+        0.25\,E_{\mathrm{food}}=mgh,
+        \qquad
+        E_{\mathrm{food}}=\frac{mgh}{0.25}\approx 497\,\mathrm{kJ}.
+        \qedhere
+    \]
+\end{proof}
+
+\subsection{Exact and Inexact Differentials}
+
+Internal energy $U$ is a state function. Its value depends only on the state of
+the system and the integral of its differential is the difference between
+values of the function:
+
+\[ \int_{a}^{b} dU = U_b - U_a = \Delta U\]
+
+$q$ and $w$ are not state functions and the integrals depend on the path
+chosen.
+
+Exact differentials quite literally have well defined antiderivatives and found
+this to be a pretty simple way to think about whats going on.
+
+\begin{exercise}[2.4]
+    Show that $\omega$ below is inexact. Show that multiplying it by
+    $1/y$ gives an exact differential $dg$ and hence $\oint dg=0$.
+    I write $\omega$ to avoid assuming there is a function $f$ to begin with.
+    \[
+        \omega = dx-\frac{x}{y}\,dy,
+        \qquad
+        dg=\frac{1}{y}\,\omega,
+        \qquad y\ne 0.
+    \]
+\end{exercise}
+
+\begin{proof}[Solution]
+
+    We can show $\omega$ is inexact by computing values along two different
+    paths.
+
+    \begin{center}
+    \begin{minipage}[c]{0.36\linewidth}
+    \centering
+    \begin{tikzpicture}[x=2.05cm,y=1.67cm,>=Stealth,font=\small]
+        \draw[->] (0.57,.58) -- (2.38,.58) node[right] {$x$};
+        \draw[->] (.57,.58) -- (.57,2.36) node[above] {$y$};
+        \foreach \i in {1,2} {
+            \draw[gray,densely dotted] (.57,\i) -- (1,\i) (\i,.58) -- (\i,1);
+            \node[left] at (.57,\i) {$\i$};
+            \node[below] at (\i,.58) {$\i$};
+        }
+        \draw[blue!60!black,thick] (1,1) -- (2,1) -- (2,2);
+        \draw[blue!60!black,thick,->] (1,1) -- (1.6,1);
+        \draw[blue!60!black,thick,->] (2,1) -- (2,1.61);
+        \node[blue!60!black,right] at (2,1.45) {$C_1$};
+        \draw[thick] (1,1) -- (1,2) -- (2,2);
+        \draw[thick,->] (1,1) -- (1,1.61);
+        \draw[thick,->] (1,2) -- (1.6,2);
+        \node[above] at (1.45,2) {$C_2$};
+        \fill (1,1) circle (1.65pt) (2,2) circle (1.65pt);
+    \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.61\linewidth}
+        $C1$. On the horizontal part $dy=0$.
+        On the vertical part $dx=0$ and $x=2$.
+        \[
+            \int_{C_1}\omega
+              =\int_1^2 dx-2\int_1^2\frac{dy}{y}
+              =1-2\ln 2.
+        \]
+        $C2$. Now $x=1$ when I go up.
+        \[
+            \int_{C_2}\omega
+              =-\int_1^2\frac{dy}{y}+\int_1^2 dx
+              =1-\ln 2.
+        \]
+    \end{minipage}
+    \end{center}
+
+    Now multiply both terms by the \emph{integrating factor} $1/y$.
+    \[
+        \frac{\omega}{y}
+        =\frac{1}{y}\,dx-\frac{x}{y^2}\,dy.
+    \]
+
+
+    To show exactness we must recover an antiderivative. Recall the quotient
+    rule:
+    \[
+        d\!\left(\frac{x}{y}\right)
+          =\frac{y\,dx-x\,dy}{y^2}
+          =\frac{1}{y}\,dx-\frac{x}{y^2}\,dy
+          =\frac{\omega}{y}.
+    \]
+    So $g(x,y)=x/y$ is a \emph{potential function} for $\omega/y$. Each integral of
+    $dg$ is the difference of the endpoint values, and hence
+    $\oint dg=0$. Our two open paths happen to give zero because
+    $g(1,1)=g(2,2)=1$.
+\end{proof}
+
+\begin{note}
+    Retracing the same two paths and using $\int -y^{-2}\,dy=1/y+C$,
+    \[
+        \begin{aligned}
+            \int_{C_1}\frac{\omega}{y}
+              &=\int_1^2 dx-\int_1^2\frac{2}{y^2}\,dy
+                =1+\left[\frac{2}{y}\right]_1^2=1-1=0,\\[3pt]
+            \int_{C_2}\frac{\omega}{y}
+              &=-\int_1^2\frac{1}{y^2}\,dy+\int_1^2\frac12\,dx
+                =\left[\frac{1}{y}\right]_1^2+\frac12
+                =-\frac12+\frac12=0.
+        \end{aligned}
+    \]
+We now see the same values.
+\end{note}
+
+\subsection{Work of Compression and Expansion of a Gas at Constant Temperature}
+
+We will look at reversible and irreversible expansion or compression of gas at
+a constant temperature. Consider the following setup with a frictionless piston
+weighted by a mass.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,thick,font=\small]
+    \foreach \shift/\level/\vol/\pr/\state in
+        {0/1.02/V_0/2P_0/A,6.50/2.04/2V_0/P_0/B} {
+        \begin{scope}[xshift=\shift cm]
+            \fill[blue!7] (0,0) rectangle (2.9,\level);
+            \draw (0,2.8) -- (0,0) -- (2.9,0) -- (2.9,2.8);
+            \draw[fill=black!18] (0,\level) rectangle (2.9,\level+.10);
+            \draw[fill=black!5] (.90,\level+.10) rectangle (2,\level+.60)
+                node[midway] {$m$};
+            \node at (1.45,\level/2) {$\pr,\ \vol$};
+            \node[below] at (1.45,-.08) {$\state$};
+        \end{scope}
+    }
+    \draw[fill=black!5] (0.90,1.62) rectangle (2,2.12) node[midway] {$m$};
+    \draw[->,blue!60!black] (3.30,1.95) -- (6.10,1.95)
+        node[midway,above] {Remove $m$};
+    \draw[->] (6.10,.88) -- (3.30,.88) node[midway,below] {Add $m$};
+    \draw[thin,densely dashed] (8.68,1.02) -- (10.06,1.02);
+    \draw[thin] (9.4,2.04) -- (10.06,2.04);
+    \draw[<->,thin] (9.90,1.02) -- (9.90,2.04) node[midway,right] {$h$};
+\end{tikzpicture}
+\end{center}
+
+Expansion:
+\[
+    w_{A\to B}=-P_0(2V_0-V_0)=-P_0V_0=-mgh.
+\]
+
+Compression:
+\[
+    w_{B\to A}=-2P_0(V_0-2V_0)=+2P_0V_0=+2mgh.
+\]
+
+\[
+    w_{\mathrm{cycle}}=+P_0V_0,\qquad
+    \Delta U_{\mathrm{cycle}}=0,\qquad q_{\mathrm{cycle}}=-P_0V_0.
+\]
+
+
+\begin{center}
+    \textbf{Compression}
+
+    \includegraphics[width=0.85\linewidth]{figs/Silbey-2-7.jpg}
+
+    \medskip
+    \textbf{Expansion}
+
+    \includegraphics[width=0.85\linewidth]{figs/Silbey-2-9.jpg}
+\end{center}
+
+Let's now consider breaking up the expansion into steps.
+
+
+Suppose I first compress the gas from $2V_0$ to the halfway volume
+$V_m=3V_0/2$ and I only need the full $2P_0$ for the second half. Two steps:
+
+\[
+    w_{\mathrm{comp}}=\left(\frac43P_0+2P_0\right)\frac{V_0}{2}
+                     =\frac53P_0V_0,\qquad
+    w_{\mathrm{exp}}=-\left(\frac43P_0+P_0\right)\frac{V_0}{2}
+                    =-\frac76P_0V_0.
+\]
+
+
+\begin{note}
+There is no time axis on the plot. We need small changes in load \emph{and} time for the gas to re-equilibrate. Taking off a thousand small weights at once is just like taking off one large weight. The quasistatic limit is not a practical construction in the first place but important to note.
+
+In these cases, gas pressure is homogenous and equivalent to external pressure throughout the integral. For an ideal gas at constant $T$,
+\end{note}
+
+\[
+    w_{\mathrm{rev}}
+       =-\int_{V_1}^{V_2}P_{\mathrm{ext}}\,dV
+       =-\int_{V_1}^{V_2}P\,dV
+       =-\int_{V_1}^{V_2}\frac{nRT}{V}\,dV
+       =-nRT\ln\!\left(\frac{V_2}{V_1}\right).
+\]
+
+\begin{exercise}
+    One mole of $\mathrm{N_2}$ expands isothermally at
+    $25\,^{\circ}\mathrm{C}$ from $1$ to $0.132$~bar. Find the
+    work done on the gas (a) reversibly and (b) against a constant
+    external pressure of $0.132$~bar.
+\end{exercise}
+
+\begin{proof}[Solution]
+    Treating the nitrogen as an ideal gas, I get the same two
+    volumes in both cases. At $T=298.15$~K,
+    \[
+        V_1=\frac{nRT}{P_1}\simeq 24.79\,\mathrm{L},
+        \qquad
+        V_2=\frac{nRT}{P_2}\simeq 187.80\,\mathrm{L}.
+    \]
+    What changes is the pressure the gas pushes against.
+    \[
+        \begin{aligned}
+            \text{(a)}\quad w_{\mathrm{rev}}
+            &=-nRT\ln\!\left(\frac{V_2}{V_1}\right)
+             \simeq -5.02\,\mathrm{kJ},\\
+            \text{(b)}\quad w
+            &=-P_{\mathrm{ext}}(V_2-V_1)\\
+            &\simeq -(0.132\,\mathrm{bar})(163.01\,\mathrm{L})
+             \simeq -2.15\,\mathrm{kJ}.
+        \end{aligned}
+        \qedhere
+    \]
+\end{proof}
+
+\begin{note}
+    The piston travels just as far in both cases. Taking the weights
+    off a little at a time lets the gas lift a heavier load for most
+    of the expansion.
+\end{note}
+
+% Silbey 2.13
+\begin{exercise}
+    (a) Derive the work of reversible isothermal expansion of a
+    van der Waals gas from $V_1$ to $V_2$.
+
+    (b) One mole of $\mathrm{CH_4}$ expands reversibly from $1$ to
+    $50$~L at $25\,^{\circ}\mathrm{C}$. Calculate the work in joules
+    using the ideal gas law and the van der Waals equation. Take
+    $a=2.283\,\mathrm{L^2\,bar\,mol^{-2}}$ and
+    $b=0.04278\,\mathrm{L\,mol^{-1}}$.
+\end{exercise}
+
+\begin{proof}[Solution]
+    (a) For a reversible expansion I can substitute the gas pressure
+    for $P_{\mathrm{ext}}$. Writing the equation in terms of the total
+    volume $V$ gives
+    \[
+        \begin{aligned}
+            w_{\mathrm{rev}}
+            &=-\int_{V_1}^{V_2}
+                \left(\frac{nRT}{V-nb}-\frac{an^2}{V^2}\right)dV\\
+            &=-nRT\ln\!\left(\frac{V_2-nb}{V_1-nb}\right)
+              +an^2\left(\frac{1}{V_1}-\frac{1}{V_2}\right).
+        \end{aligned}
+    \]
+
+    (b) At $298.15$~K, $nRT\simeq 2478.97\,\mathrm{J}$. Using
+    $1\,\mathrm{L\,bar}=100\,\mathrm{J}$ for the attraction term,
+    \[
+        \begin{aligned}
+            w_{\mathrm{ideal}}
+            &= -nRT\ln 50 \simeq -9698\,\mathrm{J},\\
+            w_{\mathrm{vdW}}
+            &\simeq -(2478.97\,\mathrm{J})
+                \ln\!\left(\frac{50-0.04278}{1-0.04278}\right)\\
+            &\quad +(228.3\,\mathrm{J})\left(1-\frac{1}{50}\right)\\
+            &\simeq -9804\,\mathrm{J}+224\,\mathrm{J}
+             =-9580\,\mathrm{J}.
+        \end{aligned}
+        \qedhere
+    \]
+\end{proof}
+
+\begin{note}
+    Recall the two corrections from Chapter~1. Excluded volume ($b$)
+    lets the gas do about $106$~J more work on the surroundings.
+    Attraction ($a$) reduces that work by about $224$~J.
+\end{note}
+
+\subsection{Different Kinds of Work}
+
+Notice patterns across different types of work in different physical contexts.
+Each kind of work pairs an intensive quantity with a change in an extensive
+quantity. We call these \textbf{conjugate pairs} with pressure and volume being
+from the familiar hydrostatic context.
+
+We can express the first law in terms of all of these pairs. Although this
+seems more cool than useful.
+
+\[
+    dU=\delta q-P_{\mathrm{ext}}\,dV+\gamma\,dA_s+f\,dL+\phi\,dQ.
+\]
+
+\begin{center}
+    \includegraphics[width=0.40\linewidth]{figs/Silbey-2-10.jpg}
+\end{center}
+
+\begin{note}[Surface tension]
+    There are two liquid-gas interfaces, one on either
+    side of the film. Thus,
+    \[
+        f = 2\gamma L, \qquad \Delta A_s = 2L\Delta x.
+    \]
+    The work required to increase the surface area is
+    \[
+        w = f\Delta x = 2\gamma L\Delta x
+          = \gamma\Delta A_s.
+    \]
+\end{note}
+
+\begin{exercise}[2.9]
+    Find the work required to (a) form a $100$~m by $100$~m water
+    surface at $25\,^{\circ}\mathrm{C}$ with $\gamma=0.072\,\mathrm{N\,m^{-1}}$
+    and (b) stretch a wire $1$~m under the constant weight of a $75$~kg
+    person. (c) How much work is done on a gas as it expands $1$~L
+    against a constant external pressure of $1$~bar?
+\end{exercise}
+
+\begin{proof}[Solution]
+    The first part specifies one surface. The wire is pulled in the
+    direction in which it stretches. The gas pushes outwards against
+    the surroundings.
+    \[
+        \begin{aligned}
+            \text{(a)}\quad w &= \gamma\,\Delta A_s
+               =(0.072\,\mathrm{N\,m^{-1}})(10\,000\,\mathrm{m^2})
+               =720\,\mathrm{J},\\
+            \text{(b)}\quad w &= f\,\Delta L
+               =(75\,\mathrm{kg})(9.8\,\mathrm{m\,s^{-2}})(1\,\mathrm{m})
+               =735\,\mathrm{J},\\
+            \text{(c)}\quad w &=-P_{\mathrm{ext}}\Delta V
+               =-(10^5\,\mathrm{Pa})(10^{-3}\,\mathrm{m^3})
+               =-100\,\mathrm{J}.
+        \end{aligned}
+        \qedhere
+    \]
+\end{proof}
+
+\begin{note}
+    Creating $10\,000\,\mathrm{m^2}$ of water surface takes about as much
+    work as lifting a $75$~kg person one meter. In (c) the gas does
+    $+100$~J of work on its surroundings.
+\end{note}
+
+\subsection{Change in State at Constant Volume}
+
+The \emph{heat capacity} is the heat supplied per degree along a specified path
+(visualize what this means in terms of state variables):
+\[
+    C_{\mathrm{path}}=\frac{\delta q}{dT}
+\]
+
+Recall that $\delta q$ is an inexact differential. We will consider fixing first volume then pressure.
+
+For a closed system with only $PV$ work, the first law gives
+
+\[
+    dU=\delta q-P_{\mathrm{ext}}\,dV.
+\]
+
+Recall $U$ is a state function. We can write it in terms of $T$ and $V$. Its total differential is then:
+
+\[
+    dU=\left(\frac{\partial U}{\partial T}\right)_V dT
+       +\left(\frac{\partial U}{\partial V}\right)_T dV.
+\]
+Equating the two expressions and moving things around:
+
+\[
+    \delta q=\left(\frac{\partial U}{\partial T}\right)_V dT
+       +\left[P_{\mathrm{ext}}
+       +\left(\frac{\partial U}{\partial V}\right)_T\right]dV.
+\]
+
+The volume is fixed:
+
+\[
+    \delta q_V=dU,\qquad
+    C_V=\frac{\delta q_V}{dT}
+       =\left(\frac{\partial U}{\partial T}\right)_V.
+\]
+
+Then in a fixed volume context, readily measurable temperature and heat capacity can be used to
+find internal energy of the system:
+\[
+    q_V=\Delta U=\int_{T_1}^{T_2} C_V\,dT
+    \simeq C_V(T_2-T_1),
+\]
+
+Joule allowed a gas to expand into an evacuated bottle of equal
+volume in an insulated apparatus.
+
+\begin{center}
+    \includegraphics[width=0.55\linewidth]{figs/Silbey-2-12.jpg}
+\end{center}
+
+Since the gas expands against a vacuum and we assume no heat
+exchange, $P_{\mathrm{ext}}=0$ and $q=0$. Thus,
+\[
+    \Delta U = q + w = 0.
+\]
+
+Joule observed no change in temperature despite doubling the
+volume and concluded that internal energy was independent of volume.
+The large heat capacity of the bottles made small temperature
+changes difficult to detect.
+
+This conclusion holds for an ideal gas, where there are no
+intermolecular attractions and thus no change in potential energy
+as molecules move apart.
+
+\[
+    \left(\frac{\partial U}{\partial V}\right)_T = 0
+    \qquad\Longrightarrow\qquad U = U(T,n).
+\]
+
+For a fixed amount of ideal gas, the total differential simplifies to
+\[
+    dU = \left(\frac{\partial U}{\partial T}\right)_V dT
+       = C_V\,dT.
+\]
+
+\begin{note}
+    For an ideal gas, any isothermal process has $\Delta U=0$,
+    regardless of changes in pressure or volume.
+\end{note}
+
+
+\subsection{Enthalpy and Change in State at Constant Pressure}
+
+Most practical reactions in chemistry take place in a beaker exposed to the atmosphere.
+Therefore fixed pressure conditions more appropriate.
+
+Suppose the external pressure is constant and the initial and final pressures
+of the system both equal $P_{\mathrm{ext}}=P$. With only $PV$ work, the first
+law gives:
+
+\[
+    \begin{aligned}
+        U_2-U_1 &= q_P-P(V_2-V_1),\\
+        q_P &= (U_2-U_1)+P(V_2-V_1)\\
+            &= (U_2+PV_2)-(U_1+PV_1).
+    \end{aligned}
+\]
+
+To represent the new pattern that shows up on each side, we create enthalpy:
+
+\[
+    H=U+PV,\qquad q_P=H_2-H_1=\Delta H.
+\]
+
+A basic way to think about enthalpy is if we let the gas expand we also have to
+consider work from expanding volume.
+
+\setcounter{exercise}{13}
+\begin{exercise}
+    Liquid water vaporizes at $100\,^{\circ}\mathrm{C}$ and
+    $1.013$~bar. The heat of vaporization is
+    $40.69\,\mathrm{kJ\,mol^{-1}}$. Find (a) $w_{\mathrm{rev}}/n$,
+    (b) $q/n$, (c) $\Delta\bar U$ and (d) $\Delta\bar H$.
+\end{exercise}
+
+\begin{proof}[Solution]
+    (a) Think of moving from one end of the tie line to the other.
+    The pressure is constant as the liquid turns into vapor.
+    \[
+        \frac{w_{\mathrm{rev}}}{n}
+        =-\int_{\bar V_\ell}^{\bar V_g}P\,d\bar V
+        =-P(\bar V_g-\bar V_\ell).
+    \]
+    Treating the vapor as ideal gives $\bar V_g\simeq RT/P
+    \simeq 30.63\,\mathrm{L\,mol^{-1}}$. The liquid volume is
+    negligible by comparison, so
+    \[
+        \frac{w_{\mathrm{rev}}}{n}
+        \simeq -P\bar V_g\simeq -RT
+        \simeq -3.10\,\mathrm{kJ\,mol^{-1}}.
+    \]
+    The heat absorbed per mole is the given heat of vaporization.
+    About $3.10$~kJ of the $40.69$~kJ goes into pushing back the
+    surroundings. Applying the first law and using constant pressure,
+    \[
+        \begin{aligned}
+            \text{(b)}\quad q_P/n &= +40.69\,\mathrm{kJ\,mol^{-1}},\\
+            \text{(c)}\quad \Delta\bar U
+            &=\frac{q_P+w_{\mathrm{rev}}}{n}
+              \simeq 37.59\,\mathrm{kJ\,mol^{-1}},\\
+            \text{(d)}\quad \Delta\bar H
+            &=\frac{q_P}{n}=40.69\,\mathrm{kJ\,mol^{-1}}.
+        \end{aligned}
+        \qedhere
+    \]
+\end{proof}
+
+\begin{exercise}
+    An ideal gas expands reversibly and isothermally from $10$ to
+    $1$~bar at $298.15$~K. Find (a) $w/n$, (b) $q/n$,
+    (c) $\Delta\bar U$ and (d) $\Delta\bar H$.
+    (e) Find the work per mole for an isothermal expansion between
+    the same states against a constant external pressure of $1$~bar.
+\end{exercise}
+
+\begin{proof}[Solution]
+    (a) The pressure falls by a factor of ten, so the volume
+    increases by a factor of ten.
+    \[
+        \frac{w_{\mathrm{rev}}}{n}
+        =-RT\ln\!\left(\frac{P_1}{P_2}\right)
+        =-RT\ln 10 \simeq -5.71\,\mathrm{kJ\,mol^{-1}}.
+    \]
+    (b)--(d) For an ideal gas $\bar U$ depends only on temperature.
+    Since $\Delta T=0$, I can find $\Delta\bar U$ first and use it
+    to work out the heat.
+    \[
+        \begin{aligned}
+            \Delta\bar U&=0,\\
+            \frac{q_{\mathrm{rev}}}{n}
+            &=-\frac{w_{\mathrm{rev}}}{n}
+              \simeq +5.71\,\mathrm{kJ\,mol^{-1}},\\
+            \Delta\bar H&=\Delta\bar U+\Delta(P\bar V)
+             =0+R\Delta T=0.
+        \end{aligned}
+    \]
+    (e) In a single step, the gas pushes against $P_2$ the entire way.
+    \[
+        \frac{w}{n}=-P_2(\bar V_2-\bar V_1)
+        =-RT\left(1-\frac{P_2}{P_1}\right)
+        \simeq -2.23\,\mathrm{kJ\,mol^{-1}}.
+        \qedhere
+    \]
+\end{proof}
+
+\subsection{Heat Capacities}
+
+Recall the definitions of heat capacity at constant volume
+and constant pressure,
+\[
+    C_V = \left(\frac{\partial U}{\partial T}\right)_V,
+    \qquad
+    C_P = \left(\frac{\partial H}{\partial T}\right)_P.
+\]
+
+Heat capacity is extensive. Doubling the amount of gas under
+the same conditions doubles the heat required to raise its
+temperature by one degree.
+
+We are often interested in the intensive quantity,
+\emph{molar heat capacity},
+\[
+    \bar C_V = \frac{C_V}{n},
+    \qquad
+    \bar C_P = \frac{C_P}{n}
+    \qquad [\mathrm{J\,mol^{-1}\,K^{-1}}].
+\]
+
+For an ideal gas, recall $H=U+nRT$. Differentiating with
+respect to temperature, since $U$ depends only on $T$
+for a fixed amount of ideal gas,
+\[
+    C_P-C_V=nR,
+    \qquad
+    \boxed{\bar C_P-\bar C_V=R}.
+\]
+
+For monatomic ideal gases,
+\[
+    \bar C_V=\frac32 R,
+    \qquad
+    \bar C_P=\frac52 R.
+\]
+
+In general, heat capacities vary with temperature.
+
+\begin{center}
+    \includegraphics[width=0.65\linewidth]{figs/Silbey-2-13.jpg}
+\end{center}
+
+More complex molecules generally have higher molar heat
+capacities as additional rotational and vibrational degrees
+of freedom become accessible.
+
+The area under a molar heat capacity curve gives the heat
+absorbed per mole along the specified path. At constant
+pressure, within a single phase,
+\[
+    \frac{q_P}{n}=\Delta\bar H
+    =\int_{T_1}^{T_2}\bar C_P(T)\,dT.
+\]
+
+\setcounter{exercise}{15}
+\begin{exercise}
+    Calculate $\bar H^\circ(2000\,\mathrm{K})-\bar H^\circ(0\,\mathrm{K})$
+    for $\mathrm{H(g)}$.
+\end{exercise}
+
+\begin{proof}[Solution]
+    Atomic hydrogen is monatomic. We were given capacity for monatomic ideal
+    gases. Treating it as an ideal gas,
+    \[
+        \bar C_V^\circ=\frac32R,\qquad
+        \bar C_P^\circ=\bar C_V^\circ+R=\frac52R.
+    \]
+    Since $\bar C_P^\circ$ is constant in this model,
+    \[
+        \Delta\bar H^\circ
+        =\int_{0\,\mathrm{K}}^{2000\,\mathrm{K}}\bar C_P^\circ\,dT
+        =\frac52R(2000\,\mathrm{K})
+        \simeq 41.57\,\mathrm{kJ\,mol^{-1}}.
+        \qedhere
+    \]
+\end{proof}
+
+\begin{exercise}
+    How much heat is required to warm one mole of $\mathrm{N_2}$
+    from $300$ to $1000$~K? The molar heat capacity is given by
+    \[
+        \bar C_P(T)=\alpha+\beta T+\gamma T^2+\delta T^3,
+    \]
+    where
+    \[
+        \begin{aligned}
+            \alpha &= 28.883\,\mathrm{J\,mol^{-1}\,K^{-1}},\\
+            \beta  &=-1.57\times10^{-3}\,\mathrm{J\,mol^{-1}\,K^{-2}},\\
+            \gamma &= 0.808\times10^{-5}\,\mathrm{J\,mol^{-1}\,K^{-3}},\\
+            \delta &=-2.871\times10^{-9}\,\mathrm{J\,mol^{-1}\,K^{-4}}.
+        \end{aligned}
+    \]
+\end{exercise}
+
+\begin{proof}[Solution]
+    Since the problem gives $\bar C_P$, I assume the pressure is
+    held constant. Each degree takes a slightly different amount
+    of heat, so I integrate over the temperature interval.
+    \[
+        \begin{aligned}
+            q_P
+            &=n\int_{300\,\mathrm{K}}^{1000\,\mathrm{K}}
+                \bar C_P(T)\,dT\\
+            &=n\left[\alpha T+\frac{\beta}{2}T^2+
+                 \frac{\gamma}{3}T^3+\frac{\delta}{4}T^4
+               \right]_{300\,\mathrm{K}}^{1000\,\mathrm{K}}\\
+            &\simeq (20.218-0.714+2.621-0.712)\,\mathrm{kJ}\\
+            &\simeq 21.41\,\mathrm{kJ}.
+        \end{aligned}
+        \qedhere
+    \]
+\end{proof}
+
+\section{Second and Third Laws of Thermodynamics}
+
+\section{Fundamental Equations of Thermodynamics}
+
+\section{Chemical Equilibrium}
+
+\section{Phase Equilibrium}
+
+\section{Electrochemical Equilibrium}
+
+\section{Thermodynamics of Biochemical Reactions}
+
+\part{Quantum Chemistry}
+
+\section{Quantum Theory}
+
+\section{Atomic Structure}
+
+\section{Molecular Electronic Structure}
+
+\section{Symmetry}
+
+\section{Rotational and Vibrational Spectroscopy}
+
+\section{Electronic Spectroscopy of Molecules}
+
+\section{Magnetic Resonance Spectroscopy}
+
+\section{Statistical Mechanics}
+
+\part{Kinetics}
+
+\section{Kinetic Theory of Gases}
+
+\section{Experimental Kinetics and Gas Reactions}
+
+\section{Chemical Dynamics and Photochemistry}
+
+\section{Kinetics in the Liquid Phase}
+
+\part{Macroscopic and Microscopic Structures}
+
+\section{Macromolecules}
+
+\section{Electric and Magnetic Properties of Molecules}
+
+\section{Solid-State Chemistry}
+
+\section{Surface Dynamics}
+
+\end{document}
